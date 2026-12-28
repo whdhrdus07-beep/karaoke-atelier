@@ -1,0 +1,58 @@
+<!-- HWANI_OWNER_GUARD_CSS -->
+<style>
+/* ===== 화니 본인 전용 · 운영자 모드 =====
+   - [data-owner-only] 요소(운영자 전용 탭: 유튜브·아카이브·일러스트 아틀리에·포트폴리오·설정 등)는 운영자 모드에서만 표시
+   - 패밀리 바 자체는 누구에게나 그대로 보이고, 운영자 모드가 꺼지면 운영자 전용 탭(data-owner-only)만 숨김
+   - #hwaniOwnerBadge 는 이 브라우저에서 한 번이라도 운영자 인증을 거친 경우(html.hwani-owner-capable)에만 표시
+   - 배지 터치: 불 켜짐(금빛 🔓) ↔ 불 꺼짐(회색 🔒) 토글 */
+[data-owner-only]{display:none !important}
+html.hwani-owner [data-owner-only]{display:inline-flex !important}
+html.hwani-owner details[data-owner-only]{display:block !important}
+html:not(.hwani-owner) .owner-only{display:none !important}
+html:not(.hwani-owner-capable) #hwaniOwnerBadge{display:none !important}
+html.hwani-owner-capable #hwaniOwnerBadge{display:inline-flex !important}
+#hwaniOwnerToast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:2147483000;max-width:calc(100vw - 32px);
+  padding:9px 15px;border-radius:999px;background:rgba(18,20,28,.95);color:#fff;border:1px solid rgba(255,255,255,.16);
+  font:600 12.5px/1.35 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  letter-spacing:.2px;text-align:center;box-shadow:0 14px 34px -14px rgba(0,0,0,.75);
+  opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+#hwaniOwnerToast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerToast{transition:none}}
+#hwaniOwnerBadge{
+  position:fixed;right:16px;bottom:108px;z-index:9990;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:5px;margin:0;
+  padding:5px 11px;border-radius:999px;-webkit-appearance:none;appearance:none;
+  border:1px solid rgba(231,215,95,.55);background:rgba(19,24,33,.92);color:#f4ecb8;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:.2px;white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(8px);text-decoration:none;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+/* 불 켜짐 — 금빛 테두리 + 은은한 빛무리 */
+html.hwani-owner #hwaniOwnerBadge{box-shadow:0 0 0 3px rgba(231,215,95,.14),0 8px 24px rgba(0,0,0,.32)}
+#hwaniOwnerBadge:hover,#hwaniOwnerBadge:focus-visible{transform:translateY(-1px);border-color:#e7d75f;background:rgba(31,38,52,.96);outline:none}
+/* 불 꺼짐 — 회색·어두운 톤으로 남아 있고, 다시 터치하면 불이 켜져요 */
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge{
+  border-color:rgba(255,255,255,.16);background:rgba(19,24,33,.72);color:#8f9bac;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:hover,
+html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
+  border-color:rgba(231,215,95,.72);color:#f4ecb8;background:rgba(31,38,52,.96);
+}
+#hwaniOwnerBadge::after{
+  content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);
+  width:max-content;max-width:min(250px,calc(100vw - 32px));
+  padding:7px 10px;border-radius:9px;background:rgba(12,15,22,.97);color:#eef2f7;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 30px -12px rgba(0,0,0,.8);
+  font-size:11.5px;font-weight:600;line-height:1.45;letter-spacing:.1px;text-align:left;white-space:normal;
+  opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease;
+}
+#hwaniOwnerBadge:hover::after,#hwaniOwnerBadge:focus-visible::after{opacity:1;transform:translateY(0)}
+@media (max-width:420px){
+  #hwaniOwnerBadge{right:12px;bottom:100px;padding:4px 10px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){#hwaniOwnerBadge,#hwaniOwnerBadge::after{transition:none}}
+</style>
+<!-- /HWANI_OWNER_GUARD_CSS -->
